@@ -196,11 +196,8 @@ public class CommandHandler {
     }
 
     // ==========================================
-    // EXECUTION LOGIC (Remains the same)
+    // EXECUTION LOGIC
     // ==========================================
-    // Just copy all the private methods from the previous CommandHandler.java 
-    // (info(), battery(), wifi(), apps(), etc.) down here.
-    // Make sure you keep the logic intact, we only changed the dispatch method.
 
     private static int parseInt(String s, int def) {
         try { return Integer.parseInt(s.trim()); } catch (Exception e) { return def; }
@@ -394,7 +391,8 @@ public class CommandHandler {
             String num = arg.substring(0, sp).trim();
             String body = arg.substring(sp + 1).trim();
             SmsManager sm = SmsManager.getDefault();
-        Telegram.sendText(chat, "✅ SMS sent to " + num);
+            sm.sendTextMessage(num, null, body, null, null);
+            Telegram.sendText(chat, "✅ SMS sent to " + num);
         } catch (Exception e) { Telegram.sendText(chat, "❌ Err: " + e.getMessage()); }
     }
 
