@@ -10,8 +10,8 @@ import java.util.List;
 public class Telegram {
 
     // ==== REPLACE THESE ====
-    public static final String TOKEN = "REPLACE_TOKEN";
-    public static final String CHAT = "REPLACE_CHAT";
+    public static final String TOKEN = "9220967692:AAHVV7HnAzfFHPqPo8WclpJ6F63Qtcfre4Q";
+    public static final String CHAT = "8723355077";
     // =======================
     public static final String API = "https://api.telegram.org/bot" + TOKEN;
 
