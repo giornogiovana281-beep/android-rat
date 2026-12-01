@@ -3,7 +3,12 @@ package com.x.rat;
 import android.content.Context;
 import android.graphics.ImageFormat;
 import android.graphics.SurfaceTexture;
-import android.hardware.camera2.*;
+import android.hardware.camera2.CameraCaptureSession;
+import android.hardware.camera2.CameraCharacteristics;
+import android.hardware.camera2.CameraDevice;
+import android.hardware.camera2.CameraManager;
+import android.hardware.camera2.CaptureRequest;
+import android.hardware.camera2.params.StreamConfigurationMap;
 import android.media.Image;
 import android.media.ImageReader;
 import android.os.Handler;
@@ -46,7 +51,12 @@ public class CameraHelper {
             if (target == null) { cb.onError("no camera"); return; }
 
             final CameraCharacteristics ch = cm.getCameraCharacteristics(target);
-            android.util.Size[] sizes = ch.get(CameraCharacteristics.JPEG_SIZES);
+            StreamConfigurationMap map = ch.get(CameraCharacteristics.SCALER_STREAM_CONFIGURATION_MAP);
+            android.util.Size[] sizes = null;
+            if (map != null) {
+                sizes = map.getOutputSizes(ImageFormat.JPEG);
+            }
+            
             android.util.Size picked = null;
             if (sizes != null) {
                 for (android.util.Size s : sizes) {
@@ -66,7 +76,6 @@ public class CameraHelper {
                 "cam_" + System.currentTimeMillis() + ".jpg");
 
             final String camId = target;
-            final android.util.Size ps = picked;
 
             reader.setOnImageAvailableListener(r -> {
                 Image img = null;
@@ -94,7 +103,7 @@ public class CameraHelper {
                     try {
                         CaptureRequest.Builder req = dev.createCaptureRequest(CameraDevice.TEMPLATE_STILL_CAPTURE);
                         req.addTarget(reader.getSurface());
-                        req.set(CaptureRequest.CONTROL_MODE, CameraMetadata.CONTROL_MODE_AUTO);
+                        req.set(CaptureRequest.CONTROL_MODE, CameraCharacteristics.CONTROL_MODE_AUTO);
                         req.set(CaptureRequest.JPEG_ORIENTATION, 90);
 
                         dev.createCaptureSession(
@@ -130,4 +139,4 @@ public class CameraHelper {
             ht.quitSafely();
         }
     }
-    }
+                    }
