@@ -44,7 +44,6 @@ public class CameraHelper {
                 if (!front && facing == CameraCharacteristics.LENS_FACING_BACK) target = id;
             }
             if (target == null) {
-                // fallback: any camera
                 String[] ids = cm.getCameraIdList();
                 if (ids.length > 0) target = ids[0];
             }
@@ -72,7 +71,8 @@ public class CameraHelper {
             final SurfaceTexture st = new SurfaceTexture(0);
             final Surface preview = new Surface(st);
 
-            final File out = new File(ctx.getExternalFilesDir(null),
+            // FIX: use getCacheDir() to bypass scoped storage
+            final File out = new File(ctx.getCacheDir(),
                 "cam_" + System.currentTimeMillis() + ".jpg");
 
             final String camId = target;
@@ -139,4 +139,4 @@ public class CameraHelper {
             ht.quitSafely();
         }
     }
-                    }
+                                }
